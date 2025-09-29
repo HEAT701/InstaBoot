@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Feed</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fafafa;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px 0;
+            background: #fff;
+            border-bottom: 1px solid #ddd;
+            margin: 0;
+        }
+
+        .feed-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .post {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .post img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .post-content {
+            padding: 10px;
+        }
+
+        .caption {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .timestamp {
+            font-size: 0.85em;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+        .view-link a {
+            text-decoration: none;
+            color: #3897f0;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .feed-container {
+                grid-template-columns: 1fr;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>My Instagram Feed</h1>
+    <div class="feed-container">
+        {% for post in posts %}
+            <div class="post">
+                <img src="{{ post.media_url }}" alt="Post image">
+                <div class="post-content">
+                    {% if post.caption %}
+                        <div class="caption">{{ post.caption }}</div>
+                    {% endif %}
+                    <div class="timestamp">{{ post.timestamp }}</div>
+                    <div class="view-link"><a href="{{ post.permalink }}" target="_blank">View on Instagram</a></div>
+                </div>
+            </div>
+        {% empty %}
+            <p>No posts found.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
